@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aintree Beetle Price Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0A2540;
+    --navy-mid:#0E3257;
+    --navy-pale:#154273;
+    --paper:#F3F1E7;
+    --paper-dim:#DCD6C2;
+    --red:#A33B30;
+    --red-bright:#C9493B;
+    --brass:#B6924C;
+    --brass-bright:#D9B567;
+    --ink:#11202F;
+    --line:rgba(255,255,255,0.16);
+    --line-strong:rgba(255,255,255,0.32);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 28px);
+    color:var(--paper);
+    font-family:'Public Sans',system-ui,sans-serif;
+    font-size:18px;
+    line-height:1.6;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  a{color:var(--brass-bright);}
+
+  /* ---------- Hero / chart panel ---------- */
+  header.hero{padding:64px 0 40px;}
+  .nameboard{
+    background:var(--paper);
+    color:var(--ink);
+    border:2px solid var(--navy-deep);
+    outline:1px solid var(--brass);
+    outline-offset:5px;
+    padding:40px 42px 36px;
+    position:relative;
+    box-shadow:7px 7px 0 rgba(0,0,0,0.28);
+  }
+  .corner-mark{
+    position:absolute; width:13px; height:13px;
+    border:2px solid var(--navy-deep);
+  }
+  .corner-mark.tl{top:-7px;left:-7px;border-right:none;border-bottom:none;}
+  .corner-mark.tr{top:-7px;right:-7px;border-left:none;border-bottom:none;}
+  .corner-mark.bl{bottom:-7px;left:-7px;border-right:none;border-top:none;}
+  .corner-mark.br{bottom:-7px;right:-7px;border-left:none;border-top:none;}
+  .compass{position:absolute;top:32px;right:38px;color:var(--navy-deep);opacity:0.55;}
+  @media (max-width:640px){ .compass{display:none;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 12px;
+    font-weight:600;
+  }
+  h1{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    font-size:clamp(40px,7vw,64px);
+    margin:0 0 8px;
+    letter-spacing:0.01em;
+    line-height:0.98;
+  }
+  .hero-sub{
+    font-size:18px;
+    max-width:580px;
+    margin:14px 0 0;
+    color:#28221a;
+  }
+  .headline-stat{
+    margin-top:26px;
+    padding-top:20px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .headline-stat .num{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-size:50px;
+    font-weight:800;
+    color:var(--red);
+    line-height:1;
+  }
+  .headline-stat .lbl{
+    font-size:15.5px;
+    color:#3a3325;
+    max-width:220px;
+    margin-top:6px;
+    line-height:1.4;
+  }
+  .hero-note{
+    margin-top:16px;
+    font-size:15px;
+    color:#4a4332;
+  }
+
+  /* ---------- Section shells ---------- */
+  section{padding:54px 0;}
+  .section-head{margin-bottom:28px;}
+  .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass-bright);
+    margin:0 0 8px;
+    font-weight:600;
+  }
+  h2{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:34px;
+    margin:0;
+    color:var(--paper);
+    letter-spacing:0.01em;
+  }
+  .section-desc{
+    color:var(--paper-dim);
+    max-width:640px;
+    margin-top:10px;
+    font-size:17px;
+    line-height:1.55;
+  }
+
+  .panel{
+    background:var(--navy-mid);
+    border:1px solid var(--line-strong);
+    padding:24px 26px;
+    position:relative;
+  }
+  .panel h3{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:21px;
+    margin:0 0 4px;
+    color:var(--brass-bright);
+    letter-spacing:0.01em;
+  }
+  .panel .panel-note{
+    font-size:14.5px;
+    color:var(--paper-dim);
+    margin:0 0 16px;
+    line-height:1.4;
+  }
+
+  .grid-3{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:20px;}
+  @media (max-width:880px){ .grid-3{grid-template-columns:1fr;} }
+
+  /* bar chart */
+  .bars{display:flex;align-items:flex-end;gap:16px;height:160px;margin-bottom:6px;border-bottom:2px solid var(--line-strong);}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;}
+  .bar{
+    width:100%;
+    max-width:46px;
+    background:var(--brass-bright);
+    border:1px solid var(--navy-deep);
+    position:relative;
+  }
+  .bar .val{
+    position:absolute;top:-22px;left:0;right:0;text-align:center;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper);font-weight:600;
+  }
+  .new-tick{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--red-bright);z-index:2;}
+  .new-tick .new-val{position:absolute;top:-17px;left:0;right:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red-bright);white-space:nowrap;}
+  .chart-legend{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap;}
+  .chart-legend span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-dim);display:flex;align-items:center;gap:6px;}
+  .chart-legend .sw{width:14px;height:9px;display:inline-block;}
+  .chart-legend .sw.used{background:var(--brass-bright);border:1px solid var(--navy-deep);}
+  .chart-legend .sw.new{border-top:2px dashed var(--red-bright);height:0;width:14px;}
+  .bar-labels{display:flex;gap:16px;margin-top:8px;}
+  .bar-labels span{flex:1;text-align:center;font-size:13.5px;color:var(--paper-dim);max-width:60px;line-height:1.3;}
+
+  /* line chart */
+  svg.linechart{width:100%;height:185px;overflow:visible;}
+  svg.linechart .axis{stroke:var(--line-strong);stroke-width:1;}
+  svg.linechart .trend-line{fill:none;stroke:var(--brass-bright);stroke-width:2.5;}
+  svg.linechart .dot{fill:var(--navy-mid);stroke:var(--red-bright);stroke-width:2;}
+  svg.linechart text{font-family:'IBM Plex Mono',monospace;font-size:12.5px;fill:var(--paper-dim);}
+
+  /* age myth bars */
+  .age-bars{display:flex;gap:14px;height:130px;align-items:flex-end;margin-bottom:8px;border-bottom:2px solid var(--line-strong);}
+  .age-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .age-bar{width:100%;max-width:54px;background:var(--navy-pale);border:1px solid var(--brass-bright);position:relative;}
+  .age-bar .pct{position:absolute;top:-20px;left:0;right:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--brass-bright);font-weight:600;}
+  .age-labels{display:flex;gap:14px;margin-top:8px;}
+  .age-labels span{flex:1;text-align:center;font-size:13px;color:var(--paper-dim);line-height:1.3;}
+  .callout-line{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:15.5px;color:var(--paper);line-height:1.5;
+  }
+  .callout-line b{color:var(--red-bright);}
+
+  /* ---------- Estimator ---------- */
+  .estimator{
+    background:var(--paper);
+    color:var(--ink);
+    border:2px solid var(--navy-deep);
+    outline:1px solid var(--brass);
+    outline-offset:5px;
+    padding:34px 38px;
+    position:relative;
+  }
+  .estimator h3{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:0 0 6px;color:var(--navy-deep);letter-spacing:0.01em;
+  }
+  .estimator .estimator-sub{font-size:16px;color:#3a3325;margin-bottom:26px;line-height:1.5;}
+
+  .ruler-wrap{margin-bottom:28px;}
+  .ruler-label{
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;
+  }
+  .ruler-label .field-name{font-size:15.5px;text-transform:uppercase;letter-spacing:0.06em;color:#3a3325;font-weight:600;}
+  .ruler-label .field-value{font-family:'IBM Plex Mono',monospace;font-size:25px;color:var(--red);font-weight:600;}
+  input[type=range]{
+    -webkit-appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px, transparent 2px 30px);
+    border-bottom:2px solid var(--ink);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:16px;height:26px;margin-top:-10px;
+    background:var(--red);border:2px solid var(--ink);
+    box-shadow:3px 3px 0 rgba(0,0,0,0.25);
+  }
+  input[type=range]::-moz-range-track{
+    height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px, transparent 2px 30px);
+    border-bottom:2px solid var(--ink);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:26px;background:var(--red);border:2px solid var(--ink);border-radius:0;
+  }
+  .ruler-ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#4a4332;margin-top:4px;}
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;}
+  .field-row-3{grid-template-columns:1fr 1fr 1fr;}
+  @media (max-width:600px){ .field-row{grid-template-columns:1fr;} }
+  @media (min-width:601px) and (max-width:760px){ .field-row-3{grid-template-columns:1fr 1fr;} }
+  .field{display:flex;flex-direction:column;}
+  .field label{font-size:15.5px;text-transform:uppercase;letter-spacing:0.06em;color:#3a3325;margin-bottom:9px;font-weight:600;}
+  .field input, .field select{
+    font-family:'IBM Plex Mono',monospace;font-size:18px;padding:12px 14px;
+    border:1.5px solid var(--navy-deep);border-radius:0;background:#FBFAF3;color:var(--ink);
+  }
+  .field select{cursor:pointer;}
+  .field .hint{font-size:14px;color:#5b5440;margin-top:8px;line-height:1.4;}
+
+  .calc-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:16px;letter-spacing:0.04em;text-transform:uppercase;
+    background:var(--red);color:var(--paper);border:2px solid var(--ink);
+    padding:14px 30px;border-radius:0;cursor:pointer;font-weight:600;
+    box-shadow:4px 4px 0 rgba(0,0,0,0.25);
+    transition:transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .calc-btn:hover{background:var(--red-bright);}
+  .calc-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,0.25);}
+
+  .plaque{
+    margin-top:28px;
+    background:var(--navy-deep);
+    color:var(--paper);
+    border:2px solid var(--ink);
+    outline:1px solid var(--brass);
+    outline-offset:4px;
+    padding:26px 28px;
+    display:none;
+  }
+  .plaque.show{display:block;animation:fadein 0.4s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .plaque .range{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:40px;color:var(--brass-bright);
+  }
+  .plaque .basis{font-size:15.5px;color:var(--paper-dim);margin-top:8px;line-height:1.5;}
+  .plaque .note{font-size:15.5px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--paper);line-height:1.5;}
+  .plaque .note b{color:var(--brass-bright);}
+
+  /* ---------- Footer ---------- */
+  footer{padding:36px 0 64px;border-top:2px solid var(--line-strong);margin-top:10px;}
+  footer p{font-size:15.5px;color:var(--paper-dim);max-width:700px;line-height:1.6;}
+  footer li{font-size:15.5px;color:var(--paper-dim);line-height:1.55;margin-bottom:8px;}
+  footer ul{max-width:700px;padding-left:22px;margin:0 0 18px;}
+  footer .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;
+    color:var(--brass-bright);margin-bottom:16px;font-weight:600;
+  }
+  .dot-sep{width:5px;height:5px;background:var(--red-bright);display:inline-block;}
+
+  @media (prefers-reduced-motion: reduce){
+    .plaque.show{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="nameboard">
+      <div class="corner-mark tl"></div><div class="corner-mark tr"></div><div class="corner-mark bl"></div><div class="corner-mark br"></div>
+      <svg class="compass" viewBox="0 0 100 100" width="58" height="58" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="1"/>
+        <line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="1"/>
+        <polygon points="50,12 58,50 50,40 42,50" fill="currentColor"/>
+        <circle cx="50" cy="50" r="3" fill="currentColor"/>
+        <text x="50" y="6" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" fill="currentColor">N</text>
+      </svg>
+      <p class="eyebrow">Based on boats spotted for sale, 2015&ndash;now</p>
+      <h1>Aintree Beetle<br>Price Tracker</h1>
+      <p class="hero-sub">We've tracked more than 50 Aintree Beetles advertised for sale over the last 10 years. No boat names, no owners, no marinas - just length, age and price.</p>
+      <div class="headline-stat">
+        <div>
+          <div class="num">+16%</div>
+          <div class="lbl">higher asking prices (per foot of length) in 2026 compared to in 2018</div>
+        </div>
+        <div>
+          <div class="num">~0%</div>
+          <div class="lbl">difference in price between an older boat and a newer one of the same length</div>
+        </div>
+      </div>
+      <p class="hero-note">Every number on this page is an average across several boats - never about one identifiable boat.</p>
+    </div>
+  </header>
+
+  <section id="trends">
+    <div class="section-head">
+      <p class="kicker">What we've noticed</p>
+      <h2>Three things worth knowing</h2>
+      <p class="section-desc">We've been quietly collecting "for sale" adverts for Aintree Beetles for 10 years. It's not a huge number of boats but it's all real - and it tells an interesting story.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h3>Price by length</h3>
+        <p class="panel-note">The typical (middle) asking price for each boat length, versus the cost of a brand-new one in 2026</p>
+        <div class="bars" id="lengthBars"></div>
+        <div class="bar-labels" id="lengthBarLabels"></div>
+        <div class="chart-legend"><span><span class="sw used"></span>Typical used price</span><span><span class="sw new"></span>New in 2026</span></div>
+        <p class="callout-line" id="newVsUsedCallout"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Are prices rising?</h3>
+        <p class="panel-note">Typical price per foot of boat, tracked over time</p>
+        <svg class="linechart" id="trendLine" viewBox="0 0 320 185" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="panel">
+        <h3>Does age matter?</h3>
+        <p class="panel-note">What older boats sell for, compared with newer ones of the same length</p>
+        <div class="age-bars" id="ageBars"></div>
+        <div class="age-labels" id="ageBarLabels"></div>
+        <p class="callout-line">A seven-year-old Beetle typically sells for <b>about the same price</b> as a much newer used one of the same length - age barely seems to move the price. (It's still a fair bit less than buying new - see the panel on the left.)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="estimate">
+    <div class="section-head">
+      <p class="kicker">Work out a rough value</p>
+      <h2>Estimate yours</h2>
+      <p class="section-desc">Tell us how long your boat is and we'll look at similar Beetles we've seen advertised. We adjust their prices for how the market has moved since, then give you a sensible range.</p>
+    </div>
+
+    <div class="estimator">
+      <div class="corner-mark tl"></div><div class="corner-mark tr"></div><div class="corner-mark bl"></div><div class="corner-mark br"></div>
+      <h3>Beetle value estimator</h3>
+      <p class="estimator-sub">This is a rough guide, not an official valuation. Length drives the estimate; age, hours and condition only nudge it slightly, based on reasonable assumptions rather than a strong pattern in the data.</p>
+
+      <div class="ruler-wrap">
+        <div class="ruler-label">
+          <span class="field-name">How long is your boat?</span>
+          <span class="field-value"><span id="lengthOut">30</span>ft</span>
+        </div>
+        <input type="range" id="lengthSlider" min="25" max="40" step="1" value="30">
+        <div class="ruler-ticks">
+          <span>25ft</span><span>30ft</span><span>35ft</span><span>40ft</span>
+        </div>
+      </div>
+
+      <div class="field-row field-row-3">
+        <div class="field">
+          <label for="yearBuilt">What year was it built? (optional)</label>
+          <input type="number" id="yearBuilt" placeholder="e.g. 2018" min="2005" max="2026">
+          <p class="hint">Newer than typical for this length nudges the price up a little, older nudges it down.</p>
+        </div>
+        <div class="field">
+          <label for="hours">Engine hours (optional)</label>
+          <input type="number" id="hours" placeholder="e.g. 400">
+          <p class="hint">Lower than typical nudges the price up a little, higher nudges it down.</p>
+        </div>
+        <div class="field">
+          <label for="condition">Condition</label>
+          <select id="condition">
+            <option value="work">Needs some work</option>
+            <option value="average" selected>Average (assumed)</option>
+            <option value="excellent">Excellent</option>
+          </select>
+          <p class="hint">We assume average unless you tell us otherwise.</p>
+        </div>
+      </div>
+
+      <button class="calc-btn" id="calcBtn">Show my estimate</button>
+
+      <div class="plaque" id="plaque">
+        <div class="range" id="plaqueRange">&pound;0 &ndash; &pound;0</div>
+        <div class="basis" id="plaqueBasis"></div>
+        <div class="note" id="plaqueNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="badge"><span class="dot-sep"></span> A few things to know</span>
+    <ul>
+      <li>These are advertised prices, not the price boats actually sold for - boats often go for a little less than they're advertised at.</li>
+      <li>We've removed anything that could identify a boat: no names, owners, marinas or exact dates.</li>
+      <li>Older prices have been adjusted to reflect today's market, using the trend shown above.</li>
+      <li>This is based on less than 60 boats, so think of it as a fun, friendly guide - not gospel.</li>
+      <li>The age, hours and condition nudges in the estimator are sensible assumptions, not statistical findings - they're kept deliberately small.</li>
+    </ul>
+    <p>Queries? Drop me an email: <a href="mailto:andy@ajwb.co.uk">andy@ajwb.co.uk</a></p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"length": 35, "yearBuilt": 2022, "price": 54000, "sightingYear": 2026, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 37950, "sightingYear": 2025, "hours": 56}, {"length": 30, "yearBuilt": 2018, "price": 44995, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2024, "hours": null}, {"length": 35, "yearBuilt": 2019, "price": 47950, "sightingYear": 2025, "hours": null}, {"length": 35, "yearBuilt": 2016, "price": 39950, "sightingYear": 2025, "hours": 390}, {"length": 35, "yearBuilt": 2016, "price": 46000, "sightingYear": 2018, "hours": 160}, {"length": 25, "yearBuilt": 2015, "price": 29500, "sightingYear": 2025, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 26950, "sightingYear": 2019, "hours": 171}, {"length": 25, "yearBuilt": 2020, "price": 41950, "sightingYear": 2022, "hours": 15}, {"length": 25, "yearBuilt": 2020, "price": 41000, "sightingYear": 2021, "hours": 9}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 39950, "sightingYear": 2023, "hours": 84}, {"length": 25, "yearBuilt": 2014, "price": 29000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 35}, {"length": 40, "yearBuilt": 2019, "price": 53950, "sightingYear": 2024, "hours": null}, {"length": 40, "yearBuilt": 2021, "price": 55000, "sightingYear": 2024, "hours": 275}, {"length": 40, "yearBuilt": 2021, "price": 59995, "sightingYear": 2023, "hours": 14}, {"length": 40, "yearBuilt": 2017, "price": 56950, "sightingYear": 2024, "hours": 464}, {"length": 40, "yearBuilt": 2017, "price": 59995, "sightingYear": 2017, "hours": 55}, {"length": 35, "yearBuilt": 2019, "price": 44950, "sightingYear": 2024, "hours": 310}, {"length": 35, "yearBuilt": 2019, "price": 54950, "sightingYear": 2021, "hours": null}, {"length": 40, "yearBuilt": 2022, "price": 59000, "sightingYear": 2024, "hours": null}, {"length": 25, "yearBuilt": 2018, "price": 31995, "sightingYear": 2020, "hours": 68}, {"length": 40, "yearBuilt": 2019, "price": 59950, "sightingYear": 2024, "hours": 370}, {"length": 40, "yearBuilt": 2020, "price": 59500, "sightingYear": 2024, "hours": null}, {"length": 30, "yearBuilt": 2021, "price": 54995, "sightingYear": 2023, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 34950, "sightingYear": 2023, "hours": 1140}, {"length": 25, "yearBuilt": 2015, "price": 29950, "sightingYear": 2019, "hours": 851}, {"length": 25, "yearBuilt": 2015, "price": 32000, "sightingYear": 2018, "hours": 680}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2023, "hours": 333.7}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2019, "hours": 20}, {"length": 40, "yearBuilt": 2017, "price": 48950, "sightingYear": 2021, "hours": 350}, {"length": 30, "yearBuilt": 2018, "price": 46500, "sightingYear": 2022, "hours": 308}, {"length": 30, "yearBuilt": 2018, "price": 45500, "sightingYear": 2021, "hours": 81}, {"length": 30, "yearBuilt": 2017, "price": 34950, "sightingYear": 2020, "hours": 466}, {"length": 25, "yearBuilt": 2018, "price": 32950, "sightingYear": 2019, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 39995, "sightingYear": 2023, "hours": 89}, {"length": 25, "yearBuilt": 2019, "price": 32995, "sightingYear": 2020, "hours": 20}, {"length": 25, "yearBuilt": 2014, "price": 34950, "sightingYear": 2022, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28500, "sightingYear": 2020, "hours": 180}, {"length": 25, "yearBuilt": 2015, "price": 32500, "sightingYear": 2021, "hours": 7}, {"length": 25, "yearBuilt": 2015, "price": 26000, "sightingYear": 2018, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 28950, "sightingYear": 2021, "hours": 340}, {"length": 25, "yearBuilt": 2015, "price": 34000, "sightingYear": 2018, "hours": 107}, {"length": 40, "yearBuilt": 2018, "price": 53000, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 29995, "sightingYear": 2017, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 33000, "sightingYear": 2018, "hours": 50}, {"length": 25, "yearBuilt": 2017, "price": 29950, "sightingYear": 2020, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2020, "hours": 150}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 55}, {"length": 25, "yearBuilt": 2014, "price": 24950, "sightingYear": 2017, "hours": 170}, {"length": 25, "yearBuilt": 2014, "price": 30000, "sightingYear": 2018, "hours": null}, {"length": 30, "yearBuilt": 2015, "price": 36000, "sightingYear": 2017, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 41995, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28000, "sightingYear": 2015, "hours": null}];
+
+function bucketOf(len){
+  if(len <= 27) return '25ft';
+  if(len <= 32) return '30ft';
+  if(len <= 37) return '35ft';
+  return '40ft';
+}
+function median(arr){
+  const a=[...arr].sort((x,y)=>x-y);
+  const n=a.length;
+  if(n===0) return null;
+  return n%2 ? a[(n-1)/2] : (a[n/2-1]+a[n/2])/2;
+}
+function fmtGBP(n){
+  return '£' + Math.round(n).toLocaleString('en-GB');
+}
+
+/* ---------- Price by length bar chart ---------- */
+const bucketOrder = ['25ft','30ft','35ft','40ft'];
+const NEW_PRICES = {'25ft':45000,'30ft':54000,'35ft':63500,'40ft':71500}; // brand-new 2026 prices, for comparison
+const byBucket = {};
+bucketOrder.forEach(b=>byBucket[b]=[]);
+DATA.forEach(d=>byBucket[bucketOf(d.length)].push(d.price));
+const bucketMedians = {};
+bucketOrder.forEach(b=>bucketMedians[b]=median(byBucket[b]));
+const maxNew = Math.max(...Object.values(NEW_PRICES));
+
+const barsEl = document.getElementById('lengthBars');
+const barLabelsEl = document.getElementById('lengthBarLabels');
+bucketOrder.forEach(b=>{
+  const m = bucketMedians[b];
+  const n = NEW_PRICES[b];
+  const usedPct = (m/maxNew)*100;
+  const newPct = (n/maxNew)*100;
+  const col = document.createElement('div');
+  col.className='bar-col';
+  col.innerHTML =
+    `<div class="new-tick" style="bottom:${newPct}%"><span class="new-val">${fmtGBP(n)}</span></div>` +
+    `<div class="bar" style="height:${usedPct}%"><span class="val">${fmtGBP(m)}</span></div>`;
+  barsEl.appendChild(col);
+  const lab = document.createElement('span');
+  lab.textContent = b + ' (' + byBucket[b].length + ' boats)';
+  barLabelsEl.appendChild(lab);
+});
+
+// Used-vs-new savings callout
+const pctOfNew = bucketOrder.map(b => bucketMedians[b]/NEW_PRICES[b]*100);
+const savings = bucketOrder.map(b => NEW_PRICES[b]-bucketMedians[b]);
+const minPct = Math.round(Math.min(...pctOfNew));
+const maxPct = Math.round(Math.max(...pctOfNew));
+const minSave = fmtGBP(Math.min(...savings));
+const maxSave = fmtGBP(Math.max(...savings));
+document.getElementById('newVsUsedCallout').innerHTML =
+  `A typical used Beetle costs about <b>${minPct}-${maxPct}% of buying new</b> in 2026 - a saving of roughly ${minSave} to ${maxSave}, depending on length.`;
+
+/* ---------- £/ft over time line chart ---------- */
+function periodOf(year){
+  if(year<=2017) return '2015–17';
+  if(year<=2019) return '2018–19';
+  if(year<=2021) return '2020–21';
+  if(year<=2023) return '2022–23';
+  return '2024–26';
+}
+const periodOrder = ['2015–17','2018–19','2020–21','2022–23','2024–26'];
+const byPeriod = {};
+periodOrder.forEach(p=>byPeriod[p]=[]);
+DATA.forEach(d=>byPeriod[periodOf(d.sightingYear)].push(d.price/d.length));
+const periodMedians = periodOrder.map(p=>median(byPeriod[p]));
+
+const svgNS = 'http://www.w3.org/2000/svg';
+const lineSvg = document.getElementById('trendLine');
+const W=320,H=185,padL=38,padR=10,padT=22,padB=26;
+const minV = Math.min(...periodMedians)*0.92, maxV = Math.max(...periodMedians)*1.05;
+function xFor(i){ return padL + (i/(periodOrder.length-1))*(W-padL-padR); }
+function yFor(v){ return H-padB - ((v-minV)/(maxV-minV))*(H-padT-padB); }
+
+let pathD = '';
+periodMedians.forEach((v,i)=>{
+  const x=xFor(i), y=yFor(v);
+  pathD += (i===0?'M':'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+});
+const axisLine = document.createElementNS(svgNS,'line');
+axisLine.setAttribute('x1',padL); axisLine.setAttribute('x2',W-padR);
+axisLine.setAttribute('y1',H-padB); axisLine.setAttribute('y2',H-padB);
+axisLine.setAttribute('class','axis');
+lineSvg.appendChild(axisLine);
+
+const path = document.createElementNS(svgNS,'path');
+path.setAttribute('d',pathD.trim());
+path.setAttribute('class','trend-line');
+lineSvg.appendChild(path);
+
+periodMedians.forEach((v,i)=>{
+  const x=xFor(i), y=yFor(v);
+  const dot = document.createElementNS(svgNS,'circle');
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',4);
+  dot.setAttribute('class','dot');
+  lineSvg.appendChild(dot);
+
+  const val = document.createElementNS(svgNS,'text');
+  val.setAttribute('x',x); val.setAttribute('y',y-10);
+  val.setAttribute('text-anchor','middle');
+  val.textContent = '£' + Math.round(v);
+  lineSvg.appendChild(val);
+
+  const lab = document.createElementNS(svgNS,'text');
+  lab.setAttribute('x',x); lab.setAttribute('y',H-padB+14);
+  lab.setAttribute('text-anchor','middle');
+  lab.textContent = periodOrder[i];
+  lineSvg.appendChild(lab);
+});
+
+/* ---------- Age myth bars ---------- */
+function ageBandOf(age){
+  if(age<=2) return '0-2 years old';
+  if(age<=6) return '3-6 years old';
+  return '7+ years old';
+}
+const ageOrder = ['0-2 years old','3-6 years old','7+ years old'];
+const ageRatios = {}; ageOrder.forEach(a=>ageRatios[a]=[]);
+DATA.forEach(d=>{
+  const age = d.sightingYear - d.yearBuilt;
+  const bm = bucketMedians[bucketOf(d.length)];
+  ageRatios[ageBandOf(age)].push(d.price/bm);
+});
+const ageAvg = ageOrder.map(a=>{
+  const arr=ageRatios[a];
+  return arr.reduce((s,v)=>s+v,0)/arr.length;
+});
+const ageBarsEl = document.getElementById('ageBars');
+const ageLabelsEl = document.getElementById('ageBarLabels');
+const maxAge = Math.max(...ageAvg);
+ageOrder.forEach((a,i)=>{
+  const pct = (ageAvg[i]/maxAge)*100;
+  const col = document.createElement('div');
+  col.className='age-col';
+  col.innerHTML = `<div class="age-bar" style="height:${pct}%"><span class="pct">${Math.round(ageAvg[i]*100)}%</span></div>`;
+  ageBarsEl.appendChild(col);
+  const lab = document.createElement('span');
+  lab.textContent = a + ' (' + ageRatios[a].length + ' boats)';
+  ageLabelsEl.appendChild(lab);
+});
+
+/* ---------- Estimator ---------- */
+const slider = document.getElementById('lengthSlider');
+const lengthOut = document.getElementById('lengthOut');
+slider.addEventListener('input', ()=>{ lengthOut.textContent = slider.value; });
+
+document.getElementById('calcBtn').addEventListener('click', ()=>{
+  const len = parseInt(slider.value,10);
+  const bucket = bucketOf(len);
+  const comps = DATA.filter(d=>bucketOf(d.length)===bucket);
+
+  const latestPeriodMedian = periodMedians[periodMedians.length-1];
+  const adjusted = comps.map(d=>{
+    const pIdx = periodOrder.indexOf(periodOf(d.sightingYear));
+    const factor = latestPeriodMedian / periodMedians[pIdx];
+    return (d.price/d.length) * factor * len; // adjust per-ft then scale to chosen length
+  });
+
+  const med = median(adjusted);
+  const lo = Math.min(...adjusted);
+  const hi = Math.max(...adjusted);
+  // tighten to an interquartile-ish band for the headline range
+  const sorted = [...adjusted].sort((a,b)=>a-b);
+  let q1 = sorted[Math.floor(sorted.length*0.25)];
+  let q3 = sorted[Math.min(sorted.length-1,Math.ceil(sorted.length*0.75))];
+  let loA = lo, hiA = hi, medA = med;
+
+  // --- Small, capped nudges for age, hours and condition ---
+  // These are reasonable assumptions, not strong patterns found in the sightings themselves
+  // (see "Does age matter?" above) - so each is kept small and the total is capped.
+  const NOW_YEAR = Math.max(...DATA.map(d=>d.sightingYear));
+  const typicalAge = median(comps.map(d=>NOW_YEAR - d.yearBuilt));
+  const hoursVals = comps.map(d=>d.hours).filter(h=>h!=null);
+  const typicalHours = hoursVals.length ? median(hoursVals) : median(DATA.map(d=>d.hours).filter(h=>h!=null));
+
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+
+  let ageAdj = 0, hoursAdj = 0, conditionAdj = 0;
+  const ybVal = document.getElementById('yearBuilt').value;
+  const hrsVal = document.getElementById('hours').value;
+  const condVal = document.getElementById('condition').value;
+
+  if(ybVal){
+    const userAge = NOW_YEAR - parseInt(ybVal,10);
+    ageAdj = clamp((typicalAge - userAge) * 0.005, -0.08, 0.08); // ~0.5%/yr, capped at 8%
+  }
+  if(hrsVal){
+    const userHours = parseFloat(hrsVal);
+    hoursAdj = clamp((typicalHours - userHours) / 100 * 0.003, -0.06, 0.06); // ~0.3% per 100hrs, capped at 6%
+  }
+  if(condVal === 'work') conditionAdj = -0.10;
+  if(condVal === 'excellent') conditionAdj = 0.08;
+
+  const totalAdj = ageAdj + hoursAdj + conditionAdj;
+  if(totalAdj !== 0){
+    const factor = 1 + totalAdj;
+    q1 *= factor; q3 *= factor; medA *= factor; loA *= factor; hiA *= factor;
+  }
+
+  document.getElementById('plaqueRange').textContent = fmtGBP(q1) + ' – ' + fmtGBP(q3);
+  document.getElementById('plaqueBasis').textContent =
+    `Based on ${comps.length} boats of a similar length that we've seen for sale, with prices adjusted for today's market. The typical price was about ${fmtGBP(medA)}, and prices ranged from ${fmtGBP(loA)} to ${fmtGBP(hiA)}.`;
+
+  let note = `<b>The length of the boat</b> affects the price more than anything else we looked at.`;
+  if(totalAdj !== 0){
+    const pct = Math.round(totalAdj*100);
+    const sign = pct > 0 ? '+' : '';
+    note += ` We've nudged this estimate by about <b>${sign}${pct}%</b> for the age, hours and condition you told us about - that's based on reasonable assumptions, not a strong pattern we found in the sightings themselves, so it's kept small on purpose.`;
+  } else {
+    note += ` You haven't told us anything that would nudge it, so this is the plain length-based estimate.`;
+  }
+  document.getElementById('plaqueNote').innerHTML = note;
+
+  const plaque = document.getElementById('plaque');
+  plaque.classList.add('show');
+  plaque.scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+</script>
+
+</body>
+</html>
