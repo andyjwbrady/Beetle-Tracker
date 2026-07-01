@@ -188,7 +188,7 @@
   .chart-legend .sw.used{background:var(--brass-bright);border:1px solid var(--navy-deep);}
   .chart-legend .sw.new{border-top:2px dashed var(--red-bright);height:0;width:14px;}
   .bar-labels{display:flex;gap:16px;margin-top:8px;}
-  .bar-labels span{flex:1;text-align:center;font-size:13.5px;color:var(--paper-dim);max-width:60px;line-height:1.3;}
+  .bar-labels span{flex:1;text-align:center;font-size:13.5px;color:var(--paper-dim);line-height:1.3;}
 
   /* line chart */
   svg.linechart{width:100%;height:185px;overflow:visible;}
@@ -327,20 +327,20 @@
         <circle cx="50" cy="50" r="3" fill="currentColor"/>
         <text x="50" y="6" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" fill="currentColor">N</text>
       </svg>
-      <p class="eyebrow">Based on boats spotted for sale, 2015&ndash;now</p>
+      <p class="eyebrow">Based on boats for sale, 2015&ndash;now</p>
       <h1>Aintree Beetle<br>Price Tracker</h1>
-      <p class="hero-sub">We've tracked more than 50 Aintree Beetles advertised for sale over the last 10 years. No boat names, no owners, no marinas - just length, age and price.</p>
+      <p class="hero-sub">We've tracked more than 60 Aintree Beetles listed for sale since 2015.</p>
       <div class="headline-stat">
         <div>
-          <div class="num">+16%</div>
-          <div class="lbl">higher asking prices (per foot of length) in 2026 compared to in 2018</div>
+          <div class="num">+10%</div>
+          <div class="lbl">higher asking prices in 2026 compared to in 2018</div>
         </div>
         <div>
           <div class="num">~0%</div>
-          <div class="lbl">difference in price between an older boat and a newer one of the same length</div>
+          <div class="lbl">difference in price between older and newer boats</div>
         </div>
       </div>
-      <p class="hero-note">Every number on this page is an average across several boats - never about one identifiable boat.</p>
+      <p class="hero-note">Every figure is based on multiple boats using advertised asking prices. No data relates to an identifiable vessel. Updated June 2026.</p>
     </div>
   </header>
 
@@ -348,7 +348,7 @@
     <div class="section-head">
       <p class="kicker">What we've noticed</p>
       <h2>Three things worth knowing</h2>
-      <p class="section-desc">We've been quietly collecting "for sale" adverts for Aintree Beetles for 10 years. It's not a huge number of boats but it's all real - and it tells an interesting story.</p>
+      <p class="section-desc">We've tracked Aintree Beetles advertised for sale since 2015. It isn't a huge dataset, but every listing is real, and together they reveal some interesting patterns.</p>
     </div>
 
     <div class="grid-3">
@@ -387,7 +387,7 @@
     <div class="estimator">
       <div class="corner-mark tl"></div><div class="corner-mark tr"></div><div class="corner-mark bl"></div><div class="corner-mark br"></div>
       <h3>Beetle value estimator</h3>
-      <p class="estimator-sub">This is a rough guide, not an official valuation. Length drives the estimate; age, hours and condition only nudge it slightly, based on reasonable assumptions rather than a strong pattern in the data.</p>
+      <p class="estimator-sub">This isn't an official valuation - it's based on advertised asking price data. Length has by far the biggest impact, while age, engine hours and condition only make smaller adjustments based on observed trends and reasonable assumptions.</p>
 
       <div class="ruler-wrap">
         <div class="ruler-label">
@@ -435,18 +435,18 @@
   <footer>
     <span class="badge"><span class="dot-sep"></span> A few things to know</span>
     <ul>
-      <li>These are advertised prices, not the price boats actually sold for - boats often go for a little less than they're advertised at.</li>
-      <li>We've removed anything that could identify a boat: no names, owners, marinas or exact dates.</li>
-      <li>Older prices have been adjusted to reflect today's market, using the trend shown above.</li>
-      <li>This is based on less than 60 boats, so think of it as a fun, friendly guide - not gospel.</li>
-      <li>The age, hours and condition nudges in the estimator are sensible assumptions, not statistical findings - they're kept deliberately small.</li>
+      <li>Older listings have been adjusted to reflect today's market, using the long-term trend in asking prices.</li>
+      <li>Prices are based on advertised prices, not confirmed sales - boats often sell for a little less than advertised.</li>
+      <li>Length is by far the biggest driver of the estimate. Adjustments for age, engine hours and condition are deliberately modest, as both the data and sensible assumptions suggest limited evidence of a strong effect.</li>
+      <li>This is based on around 60 boats, so it's a fun, friendly guide - not gospel.</li>
+      <li>We've removed anything that could identify an individual boat, including names, owners, marinas, and exact dates.</li>
     </ul>
     <p>Queries? Drop me an email: <a href="mailto:andy@ajwb.co.uk">andy@ajwb.co.uk</a></p>
   </footer>
 </div>
 
 <script>
-const DATA = [{"length": 35, "yearBuilt": 2022, "price": 54000, "sightingYear": 2026, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 37950, "sightingYear": 2025, "hours": 56}, {"length": 30, "yearBuilt": 2018, "price": 44995, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2024, "hours": null}, {"length": 35, "yearBuilt": 2019, "price": 47950, "sightingYear": 2025, "hours": null}, {"length": 35, "yearBuilt": 2016, "price": 39950, "sightingYear": 2025, "hours": 390}, {"length": 35, "yearBuilt": 2016, "price": 46000, "sightingYear": 2018, "hours": 160}, {"length": 25, "yearBuilt": 2015, "price": 29500, "sightingYear": 2025, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 26950, "sightingYear": 2019, "hours": 171}, {"length": 25, "yearBuilt": 2020, "price": 41950, "sightingYear": 2022, "hours": 15}, {"length": 25, "yearBuilt": 2020, "price": 41000, "sightingYear": 2021, "hours": 9}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 39950, "sightingYear": 2023, "hours": 84}, {"length": 25, "yearBuilt": 2014, "price": 29000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 35}, {"length": 40, "yearBuilt": 2019, "price": 53950, "sightingYear": 2024, "hours": null}, {"length": 40, "yearBuilt": 2021, "price": 55000, "sightingYear": 2024, "hours": 275}, {"length": 40, "yearBuilt": 2021, "price": 59995, "sightingYear": 2023, "hours": 14}, {"length": 40, "yearBuilt": 2017, "price": 56950, "sightingYear": 2024, "hours": 464}, {"length": 40, "yearBuilt": 2017, "price": 59995, "sightingYear": 2017, "hours": 55}, {"length": 35, "yearBuilt": 2019, "price": 44950, "sightingYear": 2024, "hours": 310}, {"length": 35, "yearBuilt": 2019, "price": 54950, "sightingYear": 2021, "hours": null}, {"length": 40, "yearBuilt": 2022, "price": 59000, "sightingYear": 2024, "hours": null}, {"length": 25, "yearBuilt": 2018, "price": 31995, "sightingYear": 2020, "hours": 68}, {"length": 40, "yearBuilt": 2019, "price": 59950, "sightingYear": 2024, "hours": 370}, {"length": 40, "yearBuilt": 2020, "price": 59500, "sightingYear": 2024, "hours": null}, {"length": 30, "yearBuilt": 2021, "price": 54995, "sightingYear": 2023, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 34950, "sightingYear": 2023, "hours": 1140}, {"length": 25, "yearBuilt": 2015, "price": 29950, "sightingYear": 2019, "hours": 851}, {"length": 25, "yearBuilt": 2015, "price": 32000, "sightingYear": 2018, "hours": 680}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2023, "hours": 333.7}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2019, "hours": 20}, {"length": 40, "yearBuilt": 2017, "price": 48950, "sightingYear": 2021, "hours": 350}, {"length": 30, "yearBuilt": 2018, "price": 46500, "sightingYear": 2022, "hours": 308}, {"length": 30, "yearBuilt": 2018, "price": 45500, "sightingYear": 2021, "hours": 81}, {"length": 30, "yearBuilt": 2017, "price": 34950, "sightingYear": 2020, "hours": 466}, {"length": 25, "yearBuilt": 2018, "price": 32950, "sightingYear": 2019, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 39995, "sightingYear": 2023, "hours": 89}, {"length": 25, "yearBuilt": 2019, "price": 32995, "sightingYear": 2020, "hours": 20}, {"length": 25, "yearBuilt": 2014, "price": 34950, "sightingYear": 2022, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28500, "sightingYear": 2020, "hours": 180}, {"length": 25, "yearBuilt": 2015, "price": 32500, "sightingYear": 2021, "hours": 7}, {"length": 25, "yearBuilt": 2015, "price": 26000, "sightingYear": 2018, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 28950, "sightingYear": 2021, "hours": 340}, {"length": 25, "yearBuilt": 2015, "price": 34000, "sightingYear": 2018, "hours": 107}, {"length": 40, "yearBuilt": 2018, "price": 53000, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 29995, "sightingYear": 2017, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 33000, "sightingYear": 2018, "hours": 50}, {"length": 25, "yearBuilt": 2017, "price": 29950, "sightingYear": 2020, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2020, "hours": 150}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 55}, {"length": 25, "yearBuilt": 2014, "price": 24950, "sightingYear": 2017, "hours": 170}, {"length": 25, "yearBuilt": 2014, "price": 30000, "sightingYear": 2018, "hours": null}, {"length": 30, "yearBuilt": 2015, "price": 36000, "sightingYear": 2017, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 41995, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28000, "sightingYear": 2015, "hours": null}];
+const DATA = [{"length": 35, "yearBuilt": 2022, "price": 54000, "sightingYear": 2026, "hours": null}, {"length": 35, "yearBuilt": 2024, "price": 62000, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2019, "price": 38950, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2026, "hours": 844}, {"length": 25, "yearBuilt": 2019, "price": 33950, "sightingYear": 2026, "hours": 56}, {"length": 25, "yearBuilt": 2019, "price": 37950, "sightingYear": 2025, "hours": 56}, {"length": 30, "yearBuilt": 2018, "price": 44995, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2024, "hours": null}, {"length": 35, "yearBuilt": 2019, "price": 47950, "sightingYear": 2025, "hours": null}, {"length": 35, "yearBuilt": 2016, "price": 39950, "sightingYear": 2025, "hours": 390}, {"length": 35, "yearBuilt": 2016, "price": 46000, "sightingYear": 2018, "hours": 160}, {"length": 25, "yearBuilt": 2015, "price": 29500, "sightingYear": 2025, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 26950, "sightingYear": 2019, "hours": 171}, {"length": 25, "yearBuilt": 2020, "price": 41950, "sightingYear": 2022, "hours": 15}, {"length": 25, "yearBuilt": 2020, "price": 41000, "sightingYear": 2021, "hours": 9}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 39950, "sightingYear": 2023, "hours": 84}, {"length": 25, "yearBuilt": 2014, "price": 29000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 35}, {"length": 40, "yearBuilt": 2019, "price": 53950, "sightingYear": 2024, "hours": null}, {"length": 40, "yearBuilt": 2021, "price": 55000, "sightingYear": 2024, "hours": 275}, {"length": 40, "yearBuilt": 2021, "price": 59995, "sightingYear": 2023, "hours": 14}, {"length": 40, "yearBuilt": 2017, "price": 56950, "sightingYear": 2024, "hours": 464}, {"length": 40, "yearBuilt": 2017, "price": 59995, "sightingYear": 2017, "hours": 55}, {"length": 35, "yearBuilt": 2019, "price": 44950, "sightingYear": 2024, "hours": 310}, {"length": 35, "yearBuilt": 2019, "price": 54950, "sightingYear": 2021, "hours": null}, {"length": 40, "yearBuilt": 2022, "price": 59000, "sightingYear": 2024, "hours": null}, {"length": 25, "yearBuilt": 2018, "price": 31995, "sightingYear": 2020, "hours": 68}, {"length": 40, "yearBuilt": 2019, "price": 59950, "sightingYear": 2024, "hours": 370}, {"length": 40, "yearBuilt": 2020, "price": 59500, "sightingYear": 2024, "hours": null}, {"length": 30, "yearBuilt": 2021, "price": 54995, "sightingYear": 2023, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 34950, "sightingYear": 2023, "hours": 1140}, {"length": 25, "yearBuilt": 2015, "price": 29950, "sightingYear": 2019, "hours": 851}, {"length": 25, "yearBuilt": 2015, "price": 32000, "sightingYear": 2018, "hours": 680}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2023, "hours": 333.7}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2019, "hours": 20}, {"length": 40, "yearBuilt": 2017, "price": 48950, "sightingYear": 2021, "hours": 350}, {"length": 30, "yearBuilt": 2018, "price": 46500, "sightingYear": 2022, "hours": 308}, {"length": 30, "yearBuilt": 2018, "price": 45500, "sightingYear": 2021, "hours": 81}, {"length": 30, "yearBuilt": 2017, "price": 34950, "sightingYear": 2020, "hours": 466}, {"length": 25, "yearBuilt": 2018, "price": 32950, "sightingYear": 2019, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 39995, "sightingYear": 2023, "hours": 89}, {"length": 25, "yearBuilt": 2019, "price": 32995, "sightingYear": 2020, "hours": 20}, {"length": 25, "yearBuilt": 2014, "price": 34950, "sightingYear": 2022, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28500, "sightingYear": 2020, "hours": 180}, {"length": 25, "yearBuilt": 2015, "price": 32500, "sightingYear": 2021, "hours": 7}, {"length": 25, "yearBuilt": 2015, "price": 26000, "sightingYear": 2018, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 28950, "sightingYear": 2021, "hours": 340}, {"length": 25, "yearBuilt": 2015, "price": 34000, "sightingYear": 2018, "hours": 107}, {"length": 40, "yearBuilt": 2018, "price": 53000, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 29995, "sightingYear": 2017, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 33000, "sightingYear": 2018, "hours": 50}, {"length": 25, "yearBuilt": 2017, "price": 29950, "sightingYear": 2020, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2020, "hours": 150}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 55}, {"length": 25, "yearBuilt": 2014, "price": 24950, "sightingYear": 2017, "hours": 170}, {"length": 25, "yearBuilt": 2014, "price": 30000, "sightingYear": 2018, "hours": null}, {"length": 30, "yearBuilt": 2015, "price": 36000, "sightingYear": 2017, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 41995, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28000, "sightingYear": 2015, "hours": null}];
 
 function bucketOf(len){
   if(len <= 27) return '25ft';
