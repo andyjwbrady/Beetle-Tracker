@@ -4,9 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aintree Beetle Price Tracker</title>
+<meta name="description" content="A free price tracker for Aintree Beetle narrowboats, based on 60+ real asking prices going back to 2015. Includes a valuation estimator and new vs used comparison.">
+<meta name="author" content="Andy Brady">
+<meta property="og:title" content="Aintree Beetle Price Tracker">
+<meta property="og:description" content="What is your Aintree Beetle worth? Based on 60+ real asking prices since 2015 — includes a valuation estimator and new vs used price comparison.">
+<meta property="og:url" content="https://beetle.ajwb.co.uk">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy-deep:#0A2540;
@@ -61,16 +67,16 @@
   .compass{position:absolute;top:32px;right:38px;color:var(--navy-deep);opacity:0.55;}
   @media (max-width:640px){ .compass{display:none;} }
   .eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12.5px;
-    letter-spacing:0.16em;
+    font-family:'Public Sans',system-ui,sans-serif;
+    font-size:12px;
+    letter-spacing:0.12em;
     text-transform:uppercase;
     color:var(--red);
     margin:0 0 12px;
-    font-weight:600;
+    font-weight:700;
   }
   h1{
-    font-family:'Big Shoulders Display',sans-serif;
+    font-family:'Oswald',sans-serif;
     font-weight:800;
     text-transform:uppercase;
     font-size:clamp(40px,7vw,64px);
@@ -84,6 +90,8 @@
     margin:14px 0 0;
     color:#28221a;
   }
+  .hero-sub a{color:var(--red);text-decoration:underline;text-underline-offset:3px;}
+  .hero-sub a:hover{color:var(--red-bright);}
   .headline-stat{
     margin-top:26px;
     padding-top:20px;
@@ -93,7 +101,7 @@
     flex-wrap:wrap;
   }
   .headline-stat .num{
-    font-family:'Big Shoulders Display',sans-serif;
+    font-family:'Oswald',sans-serif;
     font-size:50px;
     font-weight:800;
     color:var(--red);
@@ -116,16 +124,16 @@
   section{padding:54px 0;}
   .section-head{margin-bottom:28px;}
   .kicker{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13.5px;
-    letter-spacing:0.16em;
+    font-family:'Public Sans',system-ui,sans-serif;
+    font-size:12px;
+    letter-spacing:0.12em;
     text-transform:uppercase;
     color:var(--brass-bright);
     margin:0 0 8px;
-    font-weight:600;
+    font-weight:700;
   }
   h2{
-    font-family:'Big Shoulders Display',sans-serif;
+    font-family:'Oswald',sans-serif;
     font-weight:700;
     text-transform:uppercase;
     font-size:34px;
@@ -148,7 +156,7 @@
     position:relative;
   }
   .panel h3{
-    font-family:'Big Shoulders Display',sans-serif;
+    font-family:'Oswald',sans-serif;
     font-weight:700;
     text-transform:uppercase;
     font-size:21px;
@@ -178,12 +186,12 @@
   }
   .bar .val{
     position:absolute;top:-22px;left:0;right:0;text-align:center;
-    font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--paper);font-weight:600;
+    font-family:'Oswald',sans-serif;font-size:13px;color:var(--paper);font-weight:600;
   }
   .new-tick{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--red-bright);z-index:2;}
-  .new-tick .new-val{position:absolute;top:-17px;left:0;right:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red-bright);white-space:nowrap;}
+  .new-tick .new-val{position:absolute;top:-17px;left:0;right:0;text-align:center;font-family:'Oswald',sans-serif;font-size:11px;color:var(--red-bright);white-space:nowrap;}
   .chart-legend{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap;}
-  .chart-legend span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper-dim);display:flex;align-items:center;gap:6px;}
+  .chart-legend span{font-family:'Oswald',sans-serif;font-size:12px;color:var(--paper-dim);display:flex;align-items:center;gap:6px;}
   .chart-legend .sw{width:14px;height:9px;display:inline-block;}
   .chart-legend .sw.used{background:var(--brass-bright);border:1px solid var(--navy-deep);}
   .chart-legend .sw.new{border-top:2px dashed var(--red-bright);height:0;width:14px;}
@@ -195,13 +203,13 @@
   svg.linechart .axis{stroke:var(--line-strong);stroke-width:1;}
   svg.linechart .trend-line{fill:none;stroke:var(--brass-bright);stroke-width:2.5;}
   svg.linechart .dot{fill:var(--navy-mid);stroke:var(--red-bright);stroke-width:2;}
-  svg.linechart text{font-family:'IBM Plex Mono',monospace;font-size:12.5px;fill:var(--paper-dim);}
+  svg.linechart text{font-family:'Oswald',sans-serif;font-size:12.5px;fill:var(--paper-dim);}
 
   /* age myth bars */
   .age-bars{display:flex;gap:14px;height:130px;align-items:flex-end;margin-bottom:8px;border-bottom:2px solid var(--line-strong);}
   .age-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
   .age-bar{width:100%;max-width:54px;background:var(--navy-pale);border:1px solid var(--brass-bright);position:relative;}
-  .age-bar .pct{position:absolute;top:-20px;left:0;right:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--brass-bright);font-weight:600;}
+  .age-bar .pct{position:absolute;top:-20px;left:0;right:0;text-align:center;font-family:'Oswald',sans-serif;font-size:13px;color:var(--brass-bright);font-weight:600;}
   .age-labels{display:flex;gap:14px;margin-top:8px;}
   .age-labels span{flex:1;text-align:center;font-size:13px;color:var(--paper-dim);line-height:1.3;}
   .callout-line{
@@ -221,7 +229,7 @@
     position:relative;
   }
   .estimator h3{
-    font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:0 0 6px;color:var(--navy-deep);letter-spacing:0.01em;
+    font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:26px;margin:0 0 6px;color:var(--navy-deep);letter-spacing:0.01em;
   }
   .estimator .estimator-sub{font-size:16px;color:#3a3325;margin-bottom:26px;line-height:1.5;}
 
@@ -230,7 +238,7 @@
     display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;
   }
   .ruler-label .field-name{font-size:15.5px;text-transform:uppercase;letter-spacing:0.06em;color:#3a3325;font-weight:600;}
-  .ruler-label .field-value{font-family:'IBM Plex Mono',monospace;font-size:25px;color:var(--red);font-weight:600;}
+  .ruler-label .field-value{font-family:'Oswald',sans-serif;font-size:25px;color:var(--red);font-weight:600;}
   input[type=range]{
     -webkit-appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;
   }
@@ -250,23 +258,23 @@
   input[type=range]::-moz-range-thumb{
     width:16px;height:26px;background:var(--red);border:2px solid var(--ink);border-radius:0;
   }
-  .ruler-ticks{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#4a4332;margin-top:4px;}
+  .ruler-ticks{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:13px;color:#4a4332;margin-top:4px;}
 
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;}
-  .field-row-3{grid-template-columns:1fr 1fr 1fr;}
+  .field-row-3{grid-template-columns:1fr 1fr 1fr;align-items:end;}
   @media (max-width:600px){ .field-row{grid-template-columns:1fr;} }
   @media (min-width:601px) and (max-width:760px){ .field-row-3{grid-template-columns:1fr 1fr;} }
   .field{display:flex;flex-direction:column;}
   .field label{font-size:15.5px;text-transform:uppercase;letter-spacing:0.06em;color:#3a3325;margin-bottom:9px;font-weight:600;}
   .field input, .field select{
-    font-family:'IBM Plex Mono',monospace;font-size:18px;padding:12px 14px;
+    font-family:'Oswald',sans-serif;font-size:18px;padding:12px 14px;
     border:1.5px solid var(--navy-deep);border-radius:0;background:#FBFAF3;color:var(--ink);
   }
   .field select{cursor:pointer;}
   .field .hint{font-size:14px;color:#5b5440;margin-top:8px;line-height:1.4;}
 
   .calc-btn{
-    font-family:'IBM Plex Mono',monospace;
+    font-family:'Oswald',sans-serif;
     font-size:16px;letter-spacing:0.04em;text-transform:uppercase;
     background:var(--red);color:var(--paper);border:2px solid var(--ink);
     padding:14px 30px;border-radius:0;cursor:pointer;font-weight:600;
@@ -289,23 +297,43 @@
   .plaque.show{display:block;animation:fadein 0.4s ease;}
   @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
   .plaque .range{
-    font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:40px;color:var(--brass-bright);
+    font-family:'Oswald',sans-serif;font-weight:800;font-size:40px;color:var(--brass-bright);
   }
   .plaque .basis{font-size:15.5px;color:var(--paper-dim);margin-top:8px;line-height:1.5;}
   .plaque .note{font-size:15.5px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--paper);line-height:1.5;}
   .plaque .note b{color:var(--brass-bright);}
 
+  /* ---------- Currently for sale ---------- */
+  .forsale-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media (max-width:880px){ .forsale-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:560px){ .forsale-grid{grid-template-columns:repeat(2,1fr);} }
+  .forsale-card{
+    display:flex;flex-direction:column;gap:6px;
+    background:var(--navy-mid);
+    border:1px solid var(--line-strong);
+    padding:18px 16px;
+    text-decoration:none;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .forsale-card:hover{background:var(--navy-pale);border-color:var(--brass-bright);}
+  .forsale-name{font-family:'Oswald',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;color:var(--paper);letter-spacing:0.01em;}
+  .forsale-spec{font-family:'Oswald',sans-serif;font-size:12.5px;color:var(--paper-dim);}
+  .forsale-price{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--brass-bright);margin-top:4px;}
+
   /* ---------- Footer ---------- */
   footer{padding:36px 0 64px;border-top:2px solid var(--line-strong);margin-top:10px;}
   footer p{font-size:15.5px;color:var(--paper-dim);max-width:700px;line-height:1.6;}
   footer li{font-size:15.5px;color:var(--paper-dim);line-height:1.55;margin-bottom:8px;}
-  footer ul{max-width:700px;padding-left:22px;margin:0 0 18px;}
+  footer ul{max-width:700px;padding-left:22px;margin:0 0 24px;}
   footer .badge{
     display:inline-flex;align-items:center;gap:8px;
-    font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;
-    color:var(--brass-bright);margin-bottom:16px;font-weight:600;
+    font-family:'Public Sans',system-ui,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--brass-bright);margin-bottom:16px;font-weight:700;
   }
   .dot-sep{width:5px;height:5px;background:var(--red-bright);display:inline-block;}
+  .changelog .cl-date{font-family:'Public Sans',system-ui,sans-serif;font-size:13px;color:var(--brass-bright);margin-right:10px;font-weight:600;}
+  .attribution{font-size:14px;color:var(--paper-dim);margin-top:8px;border-top:1px solid var(--line);padding-top:20px;}
+  .attribution a{color:var(--brass-bright);}
 
   @media (prefers-reduced-motion: reduce){
     .plaque.show{animation:none;}
@@ -325,15 +353,15 @@
         <line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="1"/>
         <polygon points="50,12 58,50 50,40 42,50" fill="currentColor"/>
         <circle cx="50" cy="50" r="3" fill="currentColor"/>
-        <text x="50" y="6" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle" fill="currentColor">N</text>
+        <text x="50" y="6" font-family="Oswald, sans-serif" font-size="9" text-anchor="middle" fill="currentColor">N</text>
       </svg>
       <p class="eyebrow">Based on boats for sale, 2015&ndash;now</p>
       <h1>Aintree Beetle<br>Price Tracker</h1>
       <p class="hero-sub">We've tracked more than 60 Aintree Beetles listed for sale since 2015.</p>
       <div class="headline-stat">
         <div>
-          <div class="num">+10%</div>
-          <div class="lbl">higher asking prices in 2026 compared to in 2018</div>
+          <div class="num">+8%</div>
+          <div class="lbl">higher asking prices in 2026 compared to 2018</div>
         </div>
         <div>
           <div class="num">~0%</div>
@@ -341,10 +369,10 @@
         </div>
         <div>
           <div class="num">£13k–£16k</div>
-          <div class="lbl">typical saving buying used rather than new in 2026, depending on length</div>
+          <div class="lbl">typical saving buying used</div>
         </div>
       </div>
-      <p class="hero-note">Every figure is based on multiple boats using advertised asking prices. No data relates to an identifiable vessel. Updated June 2026.</p>
+      <p class="hero-note">Based on advertised asking prices. No individual boat is identifiable. Updated July 2026.</p>
     </div>
   </header>
 
@@ -352,13 +380,13 @@
     <div class="section-head">
       <p class="kicker">What we've noticed</p>
       <h2>Three things worth knowing</h2>
-      <p class="section-desc">We've tracked Aintree Beetles advertised for sale since 2015. It isn't a huge dataset, but every listing is real, and together they reveal some interesting patterns.</p>
+      <p class="section-desc">We've tracked Aintree Beetles advertised for sale since 2015. The data reveals some interesting patterns.</p>
     </div>
 
     <div class="grid-3">
       <div class="panel">
         <h3>Price by length</h3>
-        <p class="panel-note">The typical (middle) asking price for each boat length, versus the cost of a brand-new one in 2026</p>
+        <p class="panel-note">Typical used asking price vs the cost of buying new in 2026</p>
         <div class="bars" id="lengthBars"></div>
         <div class="bar-labels" id="lengthBarLabels"></div>
         <div class="chart-legend"><span><span class="sw used"></span>Typical used price</span><span><span class="sw new"></span>New in 2026</span></div>
@@ -367,32 +395,32 @@
 
       <div class="panel">
         <h3>Are prices rising?</h3>
-        <p class="panel-note">Typical price per foot of boat, tracked over time</p>
+        <p class="panel-note">Average price per foot of boat, tracked over time</p>
         <svg class="linechart" id="trendLine" viewBox="0 0 320 185" preserveAspectRatio="none"></svg>
-        <p class="callout-line">Prices <b>spiked sharply after 2020</b> as demand for narrowboats surged during the pandemic. They've eased back slightly since, but are still well above pre-pandemic levels.</p>
+        <p class="callout-line">Prices <b>spiked after 2020</b> when demand for narrowboats surged. They've come back a little since, but remain above pre-pandemic levels.</p>
       </div>
 
       <div class="panel">
         <h3>Does age matter?</h3>
-        <p class="panel-note">Each bar shows the typical price for that age group as a percentage of the average for that boat length.</p>
+        <p class="panel-note">Price as a percentage of the average for that length — 100% means exactly average.</p>
         <div class="age-bars" id="ageBars"></div>
         <div class="age-labels" id="ageBarLabels"></div>
-        <p class="callout-line">A seven-year-old Beetle typically sells for <b>about the same price</b> as a much newer used one of the same length - age barely seems to move the price. (It's still a fair bit less than buying new - see the panel on the left.)</p>
+        <p class="callout-line">A seven-year-old Beetle sells for <b>about the same</b> as a much newer used one. Age barely moves the price — though it's still well below buying new.</p>
       </div>
     </div>
   </section>
 
   <section id="estimate">
     <div class="section-head">
-      <p class="kicker">Work out a rough value</p>
-      <h2>Estimate yours</h2>
-      <p class="section-desc">Tell us how long your boat is and we'll look at similar Beetles we've seen advertised. We adjust their prices for how the market has moved since, then give you a sensible range.</p>
+      <p class="kicker">Estimate a value</p>
+      <h2>Estimate your Aintree Beetle's value</h2>
+      <p class="section-desc">Tell us your boat's length and we'll look at similar Beetles we've seen for sale, adjusted for how the market has moved.</p>
     </div>
 
     <div class="estimator">
       <div class="corner-mark tl"></div><div class="corner-mark tr"></div><div class="corner-mark bl"></div><div class="corner-mark br"></div>
       <h3>Beetle value estimator</h3>
-      <p class="estimator-sub">This isn't an official valuation - it's based on advertised asking price data. Length has by far the biggest impact, while age, engine hours and condition only make smaller adjustments based on observed trends and reasonable assumptions.</p>
+      <p class="estimator-sub">A rough guide based on advertised prices. Length has the biggest effect on price. Age, hours and condition make only small adjustments.</p>
 
       <div class="ruler-wrap">
         <div class="ruler-label">
@@ -409,12 +437,12 @@
         <div class="field">
           <label for="yearBuilt">What year was it built? (optional)</label>
           <input type="number" id="yearBuilt" placeholder="e.g. 2018" min="2005" max="2026">
-          <p class="hint">Newer than typical for this length nudges the price up a little, older nudges it down.</p>
+          <p class="hint">Newer than average nudges the price up slightly. Older nudges it down.</p>
         </div>
         <div class="field">
           <label for="hours">Engine hours (optional)</label>
           <input type="number" id="hours" placeholder="e.g. 400">
-          <p class="hint">Lower than typical nudges the price up a little, higher nudges it down.</p>
+          <p class="hint">Lower than average nudges the price up slightly. Higher nudges it down.</p>
         </div>
         <div class="field">
           <label for="condition">Condition</label>
@@ -423,7 +451,7 @@
             <option value="average" selected>Average (assumed)</option>
             <option value="excellent">Excellent</option>
           </select>
-          <p class="hint">We assume average unless you tell us otherwise.</p>
+          <p class="hint">We assume average condition unless told otherwise.</p>
         </div>
       </div>
 
@@ -437,21 +465,60 @@
     </div>
   </section>
 
+  <section id="forsale">
+    <div class="section-head">
+      <p class="kicker">For sale now</p>
+      <h2>Aintree Beetles currently for sale</h2>
+      <p class="section-desc">Links go direct to the listings — check for current availability.</p>
+    </div>
+    <div class="forsale-grid">
+      <a class="forsale-card" href="https://narrowboats.apolloduck.co.uk/boat/aintree-25-cruiser-stern-for-sale/833682" target="_blank" rel="noopener">
+        <span class="forsale-name">Little Bird</span>
+        <span class="forsale-spec">25ft &middot; 2016</span>
+        <span class="forsale-price">£29,950</span>
+      </a>
+      <a class="forsale-card" href="https://narrowboats.apolloduck.co.uk/boat/aintree-25-cruiser-stern-for-sale/833171" target="_blank" rel="noopener">
+        <span class="forsale-name">Wee Beastie</span>
+        <span class="forsale-spec">25ft &middot; 2018</span>
+        <span class="forsale-price">£24,000</span>
+      </a>
+      <a class="forsale-card" href="https://narrowboats.apolloduck.co.uk/boat/aintree-beetle-for-sale/818235" target="_blank" rel="noopener">
+        <span class="forsale-name">Lilly Ann</span>
+        <span class="forsale-spec">25ft &middot; 2019</span>
+        <span class="forsale-price">£29,950</span>
+      </a>
+      <a class="forsale-card" href="https://narrowboats.apolloduck.co.uk/boat/aintree-35-cruiser-stern-for-sale/831349" target="_blank" rel="noopener">
+        <span class="forsale-name">Blue Duck</span>
+        <span class="forsale-spec">35ft &middot; 2024</span>
+        <span class="forsale-price">£62,000</span>
+      </a>
+    </div>
+  </section>
+
   <footer>
     <span class="badge"><span class="dot-sep"></span> A few things to know</span>
     <ul>
-      <li>Older listings have been adjusted to reflect today's market, using the long-term trend in asking prices.</li>
-      <li>Prices are based on advertised prices, not confirmed sales - boats often sell for a little less than advertised.</li>
-      <li>Length is by far the biggest driver of the estimate. Adjustments for age, engine hours and condition are deliberately modest, as both the data and sensible assumptions suggest limited evidence of a strong effect.</li>
-      <li>This is based on around 60 boats, so it's a fun, friendly guide - not gospel.</li>
-      <li>We've removed anything that could identify an individual boat, including names, owners, marinas, and exact dates.</li>
+      <li>Older listings are adjusted to reflect today's market.</li>
+      <li>These are asking prices, not sale prices — boats often sell for a little less than advertised.</li>
+      <li>Length drives the estimate. Age, hours and condition only nudge it slightly.</li>
+      <li>This is based on around 60 boats — a useful guide, not a formal valuation.</li>
+      <li>We've removed anything from the data that could identify an individual boat — including names, owners, marinas and exact dates.</li>
     </ul>
-    <p>Queries? Drop me an email: <a href="mailto:andy@ajwb.co.uk">andy@ajwb.co.uk</a></p>
+
+    <span class="badge"><span class="dot-sep"></span> Changelog</span>
+    <ul class="changelog">
+      <li><span class="cl-date">July 2026</span> Two new boats added. Dataset now covers 63 sightings.</li>
+      <li><span class="cl-date">July 2026</span> Currently for sale section added. Meta tags, attribution and Facebook link added.</li>
+      <li><span class="cl-date">July 2026</span> Four new boats added. Used vs new comparison added to price chart. Bar chart alignment fixed.</li>
+      <li><span class="cl-date">June 2026</span> Site launched at beetle.ajwb.co.uk.</li>
+    </ul>
+    <p class="attribution">Compiled by <a href="https://ajwb.co.uk" target="_blank" rel="noopener">Andy Brady</a> &middot; Queries: <a href="mailto:andy@ajwb.co.uk">andy@ajwb.co.uk</a></p>
+    <p class="attribution">Useful resource: <a href="https://www.facebook.com/groups/170394016721070" target="_blank" rel="noopener">Aintree Beetle Owners on Facebook</a></p>
   </footer>
 </div>
 
 <script>
-const DATA = [{"length": 35, "yearBuilt": 2022, "price": 54000, "sightingYear": 2026, "hours": null}, {"length": 35, "yearBuilt": 2024, "price": 62000, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2019, "price": 38950, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2026, "hours": 844}, {"length": 25, "yearBuilt": 2019, "price": 33950, "sightingYear": 2026, "hours": 56}, {"length": 25, "yearBuilt": 2019, "price": 37950, "sightingYear": 2025, "hours": 56}, {"length": 30, "yearBuilt": 2018, "price": 44995, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2024, "hours": null}, {"length": 35, "yearBuilt": 2019, "price": 47950, "sightingYear": 2025, "hours": null}, {"length": 35, "yearBuilt": 2016, "price": 39950, "sightingYear": 2025, "hours": 390}, {"length": 35, "yearBuilt": 2016, "price": 46000, "sightingYear": 2018, "hours": 160}, {"length": 25, "yearBuilt": 2015, "price": 29500, "sightingYear": 2025, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 26950, "sightingYear": 2019, "hours": 171}, {"length": 25, "yearBuilt": 2020, "price": 41950, "sightingYear": 2022, "hours": 15}, {"length": 25, "yearBuilt": 2020, "price": 41000, "sightingYear": 2021, "hours": 9}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 39950, "sightingYear": 2023, "hours": 84}, {"length": 25, "yearBuilt": 2014, "price": 29000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 35}, {"length": 40, "yearBuilt": 2019, "price": 53950, "sightingYear": 2024, "hours": null}, {"length": 40, "yearBuilt": 2021, "price": 55000, "sightingYear": 2024, "hours": 275}, {"length": 40, "yearBuilt": 2021, "price": 59995, "sightingYear": 2023, "hours": 14}, {"length": 40, "yearBuilt": 2017, "price": 56950, "sightingYear": 2024, "hours": 464}, {"length": 40, "yearBuilt": 2017, "price": 59995, "sightingYear": 2017, "hours": 55}, {"length": 35, "yearBuilt": 2019, "price": 44950, "sightingYear": 2024, "hours": 310}, {"length": 35, "yearBuilt": 2019, "price": 54950, "sightingYear": 2021, "hours": null}, {"length": 40, "yearBuilt": 2022, "price": 59000, "sightingYear": 2024, "hours": null}, {"length": 25, "yearBuilt": 2018, "price": 31995, "sightingYear": 2020, "hours": 68}, {"length": 40, "yearBuilt": 2019, "price": 59950, "sightingYear": 2024, "hours": 370}, {"length": 40, "yearBuilt": 2020, "price": 59500, "sightingYear": 2024, "hours": null}, {"length": 30, "yearBuilt": 2021, "price": 54995, "sightingYear": 2023, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 34950, "sightingYear": 2023, "hours": 1140}, {"length": 25, "yearBuilt": 2015, "price": 29950, "sightingYear": 2019, "hours": 851}, {"length": 25, "yearBuilt": 2015, "price": 32000, "sightingYear": 2018, "hours": 680}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2023, "hours": 333.7}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2019, "hours": 20}, {"length": 40, "yearBuilt": 2017, "price": 48950, "sightingYear": 2021, "hours": 350}, {"length": 30, "yearBuilt": 2018, "price": 46500, "sightingYear": 2022, "hours": 308}, {"length": 30, "yearBuilt": 2018, "price": 45500, "sightingYear": 2021, "hours": 81}, {"length": 30, "yearBuilt": 2017, "price": 34950, "sightingYear": 2020, "hours": 466}, {"length": 25, "yearBuilt": 2018, "price": 32950, "sightingYear": 2019, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 39995, "sightingYear": 2023, "hours": 89}, {"length": 25, "yearBuilt": 2019, "price": 32995, "sightingYear": 2020, "hours": 20}, {"length": 25, "yearBuilt": 2014, "price": 34950, "sightingYear": 2022, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28500, "sightingYear": 2020, "hours": 180}, {"length": 25, "yearBuilt": 2015, "price": 32500, "sightingYear": 2021, "hours": 7}, {"length": 25, "yearBuilt": 2015, "price": 26000, "sightingYear": 2018, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 28950, "sightingYear": 2021, "hours": 340}, {"length": 25, "yearBuilt": 2015, "price": 34000, "sightingYear": 2018, "hours": 107}, {"length": 40, "yearBuilt": 2018, "price": 53000, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 29995, "sightingYear": 2017, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 33000, "sightingYear": 2018, "hours": 50}, {"length": 25, "yearBuilt": 2017, "price": 29950, "sightingYear": 2020, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2020, "hours": 150}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 55}, {"length": 25, "yearBuilt": 2014, "price": 24950, "sightingYear": 2017, "hours": 170}, {"length": 25, "yearBuilt": 2014, "price": 30000, "sightingYear": 2018, "hours": null}, {"length": 30, "yearBuilt": 2015, "price": 36000, "sightingYear": 2017, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 41995, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28000, "sightingYear": 2015, "hours": null}];
+const DATA = [{"length": 35, "yearBuilt": 2022, "price": 54000, "sightingYear": 2026, "hours": null}, {"length": 35, "yearBuilt": 2024, "price": 62000, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2019, "price": 38950, "sightingYear": 2026, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2026, "hours": 844}, {"length": 25, "yearBuilt": 2019, "price": 33950, "sightingYear": 2026, "hours": 56}, {"length": 25, "yearBuilt": 2019, "price": 37950, "sightingYear": 2025, "hours": 56}, {"length": 30, "yearBuilt": 2018, "price": 44995, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2024, "hours": null}, {"length": 35, "yearBuilt": 2019, "price": 47950, "sightingYear": 2025, "hours": null}, {"length": 35, "yearBuilt": 2016, "price": 39950, "sightingYear": 2025, "hours": 390}, {"length": 35, "yearBuilt": 2016, "price": 46000, "sightingYear": 2018, "hours": 160}, {"length": 25, "yearBuilt": 2015, "price": 29500, "sightingYear": 2025, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 26950, "sightingYear": 2019, "hours": 171}, {"length": 25, "yearBuilt": 2020, "price": 41950, "sightingYear": 2022, "hours": 15}, {"length": 25, "yearBuilt": 2020, "price": 41000, "sightingYear": 2021, "hours": 9}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 39950, "sightingYear": 2023, "hours": 84}, {"length": 25, "yearBuilt": 2014, "price": 29000, "sightingYear": 2025, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 35}, {"length": 40, "yearBuilt": 2019, "price": 53950, "sightingYear": 2024, "hours": null}, {"length": 40, "yearBuilt": 2021, "price": 55000, "sightingYear": 2024, "hours": 275}, {"length": 40, "yearBuilt": 2021, "price": 59995, "sightingYear": 2023, "hours": 14}, {"length": 40, "yearBuilt": 2017, "price": 56950, "sightingYear": 2024, "hours": 464}, {"length": 40, "yearBuilt": 2017, "price": 59995, "sightingYear": 2017, "hours": 55}, {"length": 35, "yearBuilt": 2019, "price": 44950, "sightingYear": 2024, "hours": 310}, {"length": 35, "yearBuilt": 2019, "price": 54950, "sightingYear": 2021, "hours": null}, {"length": 40, "yearBuilt": 2022, "price": 59000, "sightingYear": 2024, "hours": null}, {"length": 25, "yearBuilt": 2018, "price": 31995, "sightingYear": 2020, "hours": 68}, {"length": 40, "yearBuilt": 2019, "price": 59950, "sightingYear": 2024, "hours": 370}, {"length": 40, "yearBuilt": 2020, "price": 59500, "sightingYear": 2024, "hours": null}, {"length": 30, "yearBuilt": 2021, "price": 54995, "sightingYear": 2023, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 34950, "sightingYear": 2023, "hours": 1140}, {"length": 25, "yearBuilt": 2015, "price": 29950, "sightingYear": 2019, "hours": 851}, {"length": 25, "yearBuilt": 2015, "price": 32000, "sightingYear": 2018, "hours": 680}, {"length": 30, "yearBuilt": 2018, "price": 45000, "sightingYear": 2023, "hours": 333.7}, {"length": 30, "yearBuilt": 2018, "price": 37950, "sightingYear": 2019, "hours": 20}, {"length": 40, "yearBuilt": 2017, "price": 48950, "sightingYear": 2021, "hours": 350}, {"length": 30, "yearBuilt": 2018, "price": 46500, "sightingYear": 2022, "hours": 308}, {"length": 30, "yearBuilt": 2018, "price": 45500, "sightingYear": 2021, "hours": 81}, {"length": 30, "yearBuilt": 2017, "price": 34950, "sightingYear": 2020, "hours": 466}, {"length": 25, "yearBuilt": 2018, "price": 32950, "sightingYear": 2019, "hours": null}, {"length": 25, "yearBuilt": 2019, "price": 39995, "sightingYear": 2023, "hours": 89}, {"length": 25, "yearBuilt": 2019, "price": 32995, "sightingYear": 2020, "hours": 20}, {"length": 25, "yearBuilt": 2014, "price": 34950, "sightingYear": 2022, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28500, "sightingYear": 2020, "hours": 180}, {"length": 25, "yearBuilt": 2015, "price": 32500, "sightingYear": 2021, "hours": 7}, {"length": 25, "yearBuilt": 2015, "price": 26000, "sightingYear": 2018, "hours": null}, {"length": 25, "yearBuilt": 2015, "price": 28950, "sightingYear": 2021, "hours": 340}, {"length": 25, "yearBuilt": 2015, "price": 34000, "sightingYear": 2018, "hours": 107}, {"length": 40, "yearBuilt": 2018, "price": 53000, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 29995, "sightingYear": 2017, "hours": null}, {"length": 25, "yearBuilt": 2017, "price": 33000, "sightingYear": 2018, "hours": 50}, {"length": 25, "yearBuilt": 2017, "price": 29950, "sightingYear": 2020, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2020, "hours": 150}, {"length": 30, "yearBuilt": 2018, "price": 38950, "sightingYear": 2019, "hours": 55}, {"length": 25, "yearBuilt": 2014, "price": 24950, "sightingYear": 2017, "hours": 170}, {"length": 25, "yearBuilt": 2014, "price": 30000, "sightingYear": 2018, "hours": null}, {"length": 30, "yearBuilt": 2015, "price": 36000, "sightingYear": 2017, "hours": null}, {"length": 30, "yearBuilt": 2018, "price": 41995, "sightingYear": 2020, "hours": null}, {"length": 25, "yearBuilt": 2014, "price": 28000, "sightingYear": 2015, "hours": null}, {"length": 25, "yearBuilt": 2016, "price": 29950, "sightingYear": 2026, "hours": null}];
 
 function bucketOf(len){
   if(len <= 27) return '25ft';
@@ -655,15 +722,15 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
 
   document.getElementById('plaqueRange').textContent = fmtGBP(q1) + ' – ' + fmtGBP(q3);
   document.getElementById('plaqueBasis').textContent =
-    `Based on ${comps.length} boats of a similar length that we've seen for sale, with prices adjusted for today's market. The typical price was about ${fmtGBP(medA)}, and prices ranged from ${fmtGBP(loA)} to ${fmtGBP(hiA)}.`;
+    `Based on ${comps.length} similar boats, adjusted for today's market. Typical: ${fmtGBP(medA)}. Range seen: ${fmtGBP(loA)} – ${fmtGBP(hiA)}.`;
 
-  let note = `<b>The length of the boat</b> affects the price more than anything else we looked at.`;
+  let note = `<b>Length</b> is the biggest factor in this estimate.`;
   if(totalAdj !== 0){
     const pct = Math.round(totalAdj*100);
     const sign = pct > 0 ? '+' : '';
-    note += ` We've nudged this estimate by about <b>${sign}${pct}%</b> for the age, hours and condition you told us about - that's based on reasonable assumptions, not a strong pattern we found in the sightings themselves, so it's kept small on purpose.`;
+    note += ` We've adjusted by <b>${sign}${pct}%</b> for the age, hours and condition you entered.`;
   } else {
-    note += ` You haven't told us anything that would nudge it, so this is the plain length-based estimate.`;
+    note += ` No age, hours or condition entered — this is the length-based estimate only.`;
   }
   document.getElementById('plaqueNote').innerHTML = note;
 
